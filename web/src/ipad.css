@@ -1,0 +1,80 @@
+/* iPadOS Safari / Ana Ekran web uygulaması uyarlaması.
+   Mevcut Jarvis tasarımını değiştirmez; güvenli alanları, dokunmayı ve tablet ölçülerini düzenler. */
+html.ipados,
+html.ipados body,
+html.ipados #root {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+html.ipados body {
+  -webkit-overflow-scrolling: touch;
+  -webkit-touch-callout: none;
+}
+
+html.ipados button,
+html.ipados [role="button"],
+html.ipados input,
+html.ipados textarea,
+html.ipados select {
+  touch-action: manipulation;
+}
+
+html.ipados button,
+html.ipados [role="button"] {
+  min-height: 44px;
+}
+
+html.ipados input,
+html.ipados textarea,
+html.ipados select {
+  font-size: 16px;
+}
+
+/* Safari adres çubuğu ve Ana Ekran modunda dinamik yükseklik */
+html.ipados .app {
+  height: 100dvh;
+  min-height: 100svh;
+  padding-top: max(env(safe-area-inset-top), 8px);
+  padding-right: max(env(safe-area-inset-right), 8px);
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  padding-left: max(env(safe-area-inset-left), 8px);
+}
+
+/* iPad yatay kullanımında üç sütun sıkışmasın. */
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+  html.ipados .topbar { padding: 10px 16px; }
+  html.ipados .stage {
+    grid-template-columns: minmax(190px, .82fr) minmax(0, 1.45fr) minmax(210px, .9fr);
+    gap: 8px 12px;
+    padding: 2px 16px 8px;
+  }
+  html.ipados .panel { padding: 16px 17px 14px; }
+  html.ipados .dock { padding: 8px 16px 12px; }
+}
+
+/* Dikey iPad: mevcut dikey tablet düzenini koruyup dokunma alanlarını iyileştir. */
+@media (min-width: 700px) and (orientation: portrait) {
+  html.ipados .topbar { padding-left: 20px; padding-right: 20px; }
+  html.ipados .stage { padding-left: 20px; padding-right: 20px; }
+  html.ipados .dock { padding-left: 20px; padding-right: 20px; }
+  html.ipados .drawer { max-height: 82dvh; }
+}
+
+/* Klavye açıldığında giriş alanları görünür kalsın. */
+html.ipados input:focus,
+html.ipados textarea:focus {
+  scroll-margin-bottom: 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ipados *,
+  html.ipados *::before,
+  html.ipados *::after {
+    scroll-behavior: auto !important;
+  }
+}
